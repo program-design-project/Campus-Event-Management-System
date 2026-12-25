@@ -1,0 +1,2 @@
+a01,Andy,student
+b01,Bob,organizer
