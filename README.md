@@ -1,4 +1,5 @@
 # Campus-Event-Management-System
 115上學期物件導向
 
-https://github.com/program-design-project/Campus-Event-Management-System/blob/e64868037d26d07d2b31cf7d3e99430a09f3f64c/files/UML.jpg
+## UML
+<img width="1363" height="1471" alt="UML" src="https://github.com/user-attachments/assets/a15d47e2-b645-4cb7-86ba-16aa0c485da9" />
