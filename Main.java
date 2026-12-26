@@ -1,29 +1,33 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         // 若無users.txt和events.txt，則建立空檔案
-        File usersFile = new File("users.txt");
-        File eventsFile = new File("events.txt");
-        if (!usersFile.exists()) {
+        Path usersPath = Path.of("users.txt");
+        Path eventsPath = Path.of("events.txt");
+        if (Files.notExists(usersPath)) {
             try {
-                usersFile.createNewFile();
+                Files.writeString(usersPath, "", StandardCharsets.UTF_8, StandardOpenOption.CREATE);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        if (!eventsFile.exists()) {
+        if (Files.notExists(eventsPath)) {
             try {
-                eventsFile.createNewFile();
+                Files.writeString(eventsPath, "", StandardCharsets.UTF_8, StandardOpenOption.CREATE);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
 
         // 使用者輸入id以登入
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         System.out.println("請輸入使用者ID以登入：");
         String userId = scanner.nextLine().trim();
 
@@ -37,6 +41,7 @@ public class Main {
         User user = login(userId);
 
         // 顯示使用者選單
+        System.out.println("歡迎，" + user.name + "！");
         user.displayMenu();
     }
 
