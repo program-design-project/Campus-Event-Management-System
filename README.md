@@ -6,7 +6,8 @@
    2. 功能架構圖
    3. UML Class Diagram✅
       <img width="960" height="1036" alt="UML2" src="https://github.com/user-attachments/assets/acfc894e-9741-47a0-8d0b-cba0958a44ef" />
-   5. 組員各自負責之模組功能及開發心得
+      <img width="1344" height="756" alt="UML3" src="https://github.com/user-attachments/assets/56bfb87f-a985-4967-ac85-5bd58a0dcd16" />
+   4. 組員各自負責之模組功能及開發心得
 2. 操作影片(3分鐘以內)
 3. 原始碼(壓縮檔)✅
 ```[cite: 16]
