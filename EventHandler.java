@@ -35,7 +35,7 @@ public class EventHandler {
     void addEvent(String id, String title, String location, String time, int capacity, String organizerId) {
         // 若資料有效，則將活動資訊寫入event.txt
         if (isValid(id, title, location, time, capacity)) {
-            try(Scanner scanner = new Scanner(new File("events.txt"))) {
+            try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
                 // 讀取現有活動資訊
                 List<String> lines = new ArrayList<>();
                 while (scanner.hasNextLine()) {
@@ -68,7 +68,7 @@ public class EventHandler {
     void editEvent(String id, String newTitle, String newLocation, String newTime, int newCapacity) {
         // 若資料有效，則將活動資訊寫入event.txt
         if (isValid(id, newTitle, newLocation, newTime, newCapacity)) {
-            try(Scanner scanner = new Scanner(new File("events.txt"))) {
+            try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
                 // 讀取現有活動資訊
                 List<String> lines = new ArrayList<>();
                 boolean found = false;
@@ -111,7 +111,7 @@ public class EventHandler {
 
     // 將某學生id加入指定活動的participants
     void addParticipant(String eventId, String studentId) {
-        try(Scanner scanner = new Scanner(new File("events.txt"))) {
+        try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
             // 讀取現有活動資訊
             List<String> lines = new ArrayList<>();
             boolean found = false;
@@ -166,7 +166,7 @@ public class EventHandler {
 
     // 將某學生id從指定活動的participants移除
     void removeParticipant(String eventId, String studentId) {
-        try(Scanner scanner = new Scanner(new File("events.txt"))) {
+        try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
             // 讀取現有活動資訊
             List<String> lines = new ArrayList<>();
             boolean found = false;
@@ -214,7 +214,7 @@ public class EventHandler {
 
     // 顯示所有活動資訊，用簡單的表格呈現，包含id、title、location、time、capacity、organizerId、participants
     void displayAllEvents() {
-        try(Scanner scanner = new Scanner(new File("events.txt"))) {
+        try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
             System.out.println("所有活動資訊：");
             System.out.println("ID\t標題\t地點\t時間\t人數\t主辦者\t參加者");
             while (scanner.hasNextLine()) {
@@ -233,7 +233,7 @@ public class EventHandler {
 
     // 學生: 查看已註冊活動
     void displayRegisteredEvents(String studentId) {
-        try(Scanner scanner = new Scanner(new File("events.txt"))) {
+        try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
             System.out.println("已註冊活動資訊：");
             System.out.println("ID\t標題\t地點\t時間\t人數\t主辦者\t參加者");
             boolean found = false;
@@ -260,7 +260,7 @@ public class EventHandler {
 
     // 主辦者: 查看自己建立的活動
     void displayOrganizerEvents(String organizerId) {
-        try(Scanner scanner = new Scanner(new File("events.txt"))) {
+        try(Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
             System.out.println("您建立的活動資訊：");
             System.out.println("ID\t標題\t地點\t時間\t人數\t主辦者\t參加者");
             boolean found = false;
