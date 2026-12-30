@@ -221,6 +221,49 @@ public class EventHandler {
         }
     }
 
+    public String deleteEvent(String id,String organizerId){
+            ensureFileExists();
+            try (Scanner scanner = new Scanner(new File("events.txt"), StandardCharsets.UTF_8)) {
+                List<String> lines = new ArrayList<>();
+                boolean found = false;
+                while (scanner.hasNextLine()) {
+                    String line = scanner.nextLine();
+                    if (line.trim().isEmpty()) {
+                        continue;
+                    }
+                    String[] parts = line.split(",");
+                    if (parts[0].equals(id)) {
+                        if (!parts[5].equals(organizerId)) {
+                            String msg = "錯誤：您只能刪除自己建立的活動。";
+                            System.out.println(msg);
+                            return msg;
+                        }
+                        found = true; // 找到目標且為本人建立，直接跳過不加入 lines（即刪除）
+                    } else {
+                        lines.add(line);
+                    }
+                }
+
+                if (!found) {
+                    String msg = "錯誤：找不到指定ID的活動。";
+                    System.out.println(msg);
+                    return msg;
+                }
+
+                try (BufferedWriter writer = Files.newBufferedWriter(Path.of("events.txt"), StandardCharsets.UTF_8)) {
+                    for (String line : lines) {
+                        writer.write(line + "\n");
+                    }
+                    String msg = "成功：活動已成功刪除。";
+                    System.out.println(msg);
+                    return msg;
+                }
+            } catch (Exception e) {
+                String msg = "錯誤：刪除活動時發生錯誤：" + e.getMessage();
+                System.out.println(msg);
+                return msg;
+            }
+    }
     // 將某學生id加入指定活動的participants（[修改] 改用 List 精確比對學生 ID 並回傳訊息）
     public String addParticipant(String eventId, String studentId) {
         ensureFileExists();
