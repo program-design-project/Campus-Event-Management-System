@@ -28,12 +28,12 @@ public class Main {
 
         // 使用者輸入id以登入
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
-        System.out.println("請輸入使用者ID以登入：");
+        System.out.print("請輸入使用者ID以登入：");
         String userId = scanner.nextLine().trim();
 
         // 若找不到使用者就叫他重新輸入
         while((login(userId) == null)) {
-            System.out.println("找不到使用者，請重新輸入ID：");
+            System.out.print("找不到使用者，請重新輸入ID：");
             userId = scanner.nextLine().trim();
         }
 
