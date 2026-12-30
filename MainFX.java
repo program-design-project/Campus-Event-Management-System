@@ -9,7 +9,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-import java.io.File;
+import java.io.File; 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -325,13 +325,33 @@ public class MainFX extends Application {
             showEditEventDialog(selected, refresh);
         });
 
+        //刪除建立的活動
+        Button deleteBtn = createDangerButton("刪除選取的活動");
+        deleteBtn.setOnAction(e -> {
+            Event selected = myEventsTable.getSelectionModel().getSelectedItem();
+            if (selected == null) {
+                showAlert(Alert.AlertType.WARNING, "未選取活動", "請先在表格中點選要刪除的活動。");
+                return;
+            }
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                    "確定要刪除活動「" + selected.getTitle() + "」（" + selected.getId() + "）嗎？",
+                    ButtonType.OK, ButtonType.CANCEL);
+            confirm.setTitle("確認刪除");
+            confirm.setHeaderText(null);
+            if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+                String result = eventHandler.deleteEvent(selected.getId(), organizer.id);
+                showResultAlert(result);
+                refresh.run();
+            }
+        });
+
         Button refreshBtn1 = createSecondaryButton("重新整理");
         refreshBtn1.setOnAction(e -> refresh.run());
 
         Label tipLabel = new Label("提示：雙擊活動列可快速編輯");
         tipLabel.setStyle("-fx-text-fill: #64748B; -fx-font-size: 12px;");
 
-        HBox myActions = new HBox(10, createBtn, editBtn, refreshBtn1, tipLabel);
+        HBox myActions = new HBox(10, createBtn, editBtn, deleteBtn, refreshBtn1, tipLabel);
         myActions.setAlignment(Pos.CENTER_LEFT);
 
         VBox myTabContent = new VBox(12, myActions, myEventsTable);
