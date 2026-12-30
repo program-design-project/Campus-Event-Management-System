@@ -12,7 +12,8 @@ public class Organizer extends User {
             System.out.println("2. 編輯活動");
             System.out.println("3. 查看所有活動");
             System.out.println("4. 查看已建立活動");
-            System.out.println("5. 退出程式");
+            System.out.println("5. 刪除以選取活動");
+            System.out.println("6. 退出程式");
             System.out.println("________________________________");
 
             EventHandler eventHandler = EventHandler.getInstance();
@@ -67,6 +68,11 @@ public class Organizer extends User {
                     eventHandler.displayOrganizerEvents(this.id);
                     break;
                 case "5":
+                    System.out.println("請輸入要刪除的活動ID：");
+                    String deleteId = scanner.nextLine().trim();
+                    eventHandler.deleteEvent(deleteId, this.id);
+                    break;
+                case "6":
                     System.out.println("退出程式。");
                     return;
                 default:
