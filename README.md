@@ -2,7 +2,7 @@
 115上學期物件導向
 ## 使用環境
 * java version `"25.0.5.0.3"` 2026-10-25 LTS
-* javafx-sdk-`27.0.1.1`
+* javafx-sdk-`25.0.5.1` [JavaFX Download](https://www.oracle.com/java/technologies/downloads/javafx/#javafx25)
 ## 1. 投影片
    1. 封面：標題及組員學號姓名
    2. 功能架構圖
